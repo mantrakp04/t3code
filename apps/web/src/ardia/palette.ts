@@ -9,17 +9,18 @@ export const ARDIA_THEME_ID = "ardia";
 
 export interface ArdiaTheme {
   readonly dark: boolean;
+  readonly glass: boolean;
   readonly tokens: Readonly<Record<string, string>>;
 }
 
 export function parseArdiaTheme(value: unknown): ArdiaTheme | null {
   if (typeof value !== "object" || value === null) return null;
-  const { dark, tokens } = value as { dark?: unknown; tokens?: unknown };
+  const { dark, glass, tokens } = value as { dark?: unknown; glass?: unknown; tokens?: unknown };
   if (typeof dark !== "boolean" || typeof tokens !== "object" || tokens === null) return null;
   const colors = Object.entries(tokens).filter(
     (entry): entry is [string, string] => typeof entry[1] === "string" && isThemeColor(entry[1]),
   );
-  return { dark, tokens: Object.fromEntries(colors) };
+  return { dark, glass: glass === true, tokens: Object.fromEntries(colors) };
 }
 
 export function ardiaThemeDefinition({ dark, tokens }: ArdiaTheme): ThemeDefinition | null {

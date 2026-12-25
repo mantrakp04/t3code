@@ -3,6 +3,16 @@ html[data-ardia] {
   overscroll-behavior: none;
 }
 
+html[data-ardia]:not([data-ardia-settings])
+  :is([data-slot="sidebar"], [data-slot="sidebar-trigger"], [data-slot="sidebar-restore-edge"]) {
+  display: none;
+}
+
 html[data-ardia] [data-slot="empty-header"] > div:has(> button + button) {
   flex-wrap: wrap;
+}
+
+html[data-ardia-glass] :is([data-slot$="-popup"], [data-slot="dialog-popup"]) {
+  background-color: color-mix(in oklab, var(--popover) 72%, transparent);
+  backdrop-filter: blur(24px) saturate(1.6);
 }

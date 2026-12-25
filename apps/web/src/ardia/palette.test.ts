@@ -15,7 +15,7 @@ describe("parseArdiaTheme", () => {
       dark: true,
       tokens: { ...tokens, bad: "url(https://x)", n: 1 },
     });
-    expect(theme).toEqual({ dark: true, tokens });
+    expect(theme).toEqual({ dark: true, glass: false, tokens });
   });
 
   it("rejects malformed messages", () => {
@@ -27,7 +27,7 @@ describe("parseArdiaTheme", () => {
 
 describe("ardiaThemeDefinition", () => {
   it("paints the canvas, sidebar and accent with Ardia's own colors", () => {
-    const theme = ardiaThemeDefinition({ dark: true, tokens });
+    const theme = ardiaThemeDefinition({ dark: true, glass: true, tokens });
     expect(theme?.appearance).toBe("dark");
     expect(theme?.colors).toMatchObject({
       canvas: tokens.background,
@@ -38,6 +38,8 @@ describe("ardiaThemeDefinition", () => {
   });
 
   it("needs a background, foreground and accent", () => {
-    expect(ardiaThemeDefinition({ dark: false, tokens: { background: "#fff" } })).toBeNull();
+    expect(
+      ardiaThemeDefinition({ dark: false, glass: false, tokens: { background: "#fff" } }),
+    ).toBeNull();
   });
 });

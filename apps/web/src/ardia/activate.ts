@@ -1,4 +1,8 @@
+import "./ardia.css";
+
 const ENABLED_KEY = "ardia:enabled";
+const RETURN_KEY = "ardia:return-to";
+const PAIR_PATH = "/pair";
 
 function readEnabled(): boolean {
   const url = new URL(window.location.href);
@@ -11,9 +15,20 @@ function readEnabled(): boolean {
   return requested === "1";
 }
 
+function restorePath(): void {
+  const { pathname } = window.location;
+  if (pathname === "/") {
+    const path = window.sessionStorage.getItem(RETURN_KEY);
+    if (path) window.history.replaceState(window.history.state, "", path);
+    window.sessionStorage.removeItem(RETURN_KEY);
+  } else if (pathname !== PAIR_PATH) window.sessionStorage.setItem(RETURN_KEY, pathname);
+}
+
 function enabled(): boolean {
   try {
-    return readEnabled();
+    if (!readEnabled()) return false;
+    restorePath();
+    return true;
   } catch {
     return false;
   }

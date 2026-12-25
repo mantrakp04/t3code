@@ -6,6 +6,7 @@ import {
   subscribeRenderedAppearance,
 } from "../hooks/useTheme";
 import { getCustomThemes, installCustomTheme, updateCustomTheme } from "../themePalette";
+import { followWindow, paintBackdrop } from "./backdrop";
 import { ARDIA_THEME_ID, ardiaThemeDefinition, parseArdiaTheme } from "./palette";
 import "./ardia.css";
 
@@ -25,6 +26,7 @@ function applyArdiaTheme(message: string): void {
   const definition = theme && ardiaThemeDefinition(theme);
   if (!definition) return;
   document.documentElement.toggleAttribute("data-ardia-glass", theme.glass);
+  paintBackdrop(theme.backdrop, theme.dark);
   const installed = getCustomThemes().some(({ id }) => id === ARDIA_THEME_ID);
   if (installed) updateCustomTheme(definition);
   else installCustomTheme(definition);
@@ -48,6 +50,7 @@ async function followPath(): Promise<void> {
 
 export function startArdiaLayer(): void {
   void followPath();
+  followWindow();
   window.navigation?.addEventListener("currententrychange", () => void followPath());
   subscribeRenderedAppearance(followArdiaTheme);
   const events = new EventSource(

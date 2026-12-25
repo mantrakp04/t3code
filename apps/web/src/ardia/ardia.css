@@ -12,7 +12,111 @@ html[data-ardia] [data-slot="empty-header"] > div:has(> button + button) {
   flex-wrap: wrap;
 }
 
-html[data-ardia-glass] :is([data-slot$="-popup"], [data-slot="dialog-popup"]) {
-  background-color: color-mix(in oklab, var(--popover) 72%, transparent);
-  backdrop-filter: blur(24px) saturate(1.6);
+html[data-ardia-backdrop] {
+  --ardia-backdrop:
+    var(--ardia-grain) var(--ardia-origin) / 64px 64px repeat fixed,
+    var(--ardia-gradient) var(--ardia-origin) / var(--ardia-window) no-repeat fixed
+      var(--background);
+  background: var(--ardia-backdrop) !important;
+}
+
+html[data-ardia-backdrop] body {
+  background: transparent !important;
+}
+
+html[data-ardia-backdrop] [data-slot="sidebar-inset"],
+html[data-ardia-backdrop] [data-slot="sidebar-inset"] > .bg-background,
+html[data-ardia-backdrop] [data-chat-header],
+html[data-ardia-backdrop] [data-chat-header] ~ .bg-background,
+html[data-ardia-backdrop] [data-chat-header] ~ * > .bg-background {
+  background: transparent;
+}
+
+html[data-ardia-backdrop]
+  :is(.size-full, .h-full, .h-dvh, .min-h-0).bg-background:not(
+    [data-slot="sidebar-inset"],
+    [data-slot="sidebar-inset"] > *,
+    [data-chat-header] ~ *,
+    [data-chat-header] ~ * > *
+  ) {
+  background: var(--ardia-backdrop);
+}
+
+html[data-ardia-backdrop] [data-slot="composer-context-strip"] {
+  background: transparent;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+html[data-ardia-glass] {
+  --glass-opacity: 45%;
+  --ardia-glass: linear-gradient(rgb(255 255 255 / 62%), rgb(255 255 255 / 42%));
+  --ardia-glass-panel: color-mix(in srgb, var(--background) 34%, rgb(255 255 255 / 52%));
+  --ardia-glass-wash: rgb(0 0 0 / 5%);
+  --ardia-glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 90%), inset 0 0 0 1px rgb(255 255 255 / 34%),
+    0 0 0 0.5px rgb(0 0 0 / 14%);
+  --ardia-glass-filter: blur(24px) saturate(180%);
+  --ardia-glass-lift: 0 10px 30px -14px rgb(0 0 0 / 28%);
+}
+
+html[data-ardia-glass].dark {
+  --ardia-glass: linear-gradient(rgb(255 255 255 / 13%), rgb(255 255 255 / 7%));
+  --ardia-glass-panel: color-mix(in srgb, var(--background) 62%, rgb(255 255 255 / 12%));
+  --ardia-glass-wash: rgb(255 255 255 / 8%);
+  --ardia-glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 26%), inset 0 0 0 1px rgb(255 255 255 / 9%),
+    0 0 0 0.5px rgb(0 0 0 / 40%);
+  --ardia-glass-lift: 0 14px 34px -16px rgb(0 0 0 / 60%);
+}
+
+html[data-ardia-glass][data-theme-id="ardia"] {
+  --secondary: var(--ardia-glass-wash);
+  --muted: var(--ardia-glass-wash);
+}
+
+html[data-ardia-backdrop] :is([data-slot="composer-shell"], [data-slot$="-popup"], .bg-message) {
+  --ardia-quiet: color-mix(in srgb, var(--foreground) 76%, transparent);
+  --contrast-muted-foreground: var(--ardia-quiet);
+  --contrast-secondary-label: var(--ardia-quiet);
+  --contrast-icon-muted: var(--ardia-quiet);
+  --contrast-placeholder: var(--ardia-quiet);
+}
+
+html[data-ardia-glass] [data-slot="composer-shell"] {
+  --chat-composer-contrast-outline: transparent;
+  --chat-composer-highlight: transparent;
+}
+
+html[data-ardia-glass] [data-slot="composer-shell"]::before,
+html[data-ardia-glass] [data-context-row] [data-slot="composer-host"]::before,
+html[data-ardia-glass]
+  [data-slot="composer-shell"]:has([data-composer-banner-surface="attached"])
+  [data-slot="composer-main"] {
+  background: var(--ardia-glass), color-mix(in srgb, var(--background) 38%, transparent);
+  -webkit-backdrop-filter: var(--ardia-glass-filter);
+  backdrop-filter: var(--ardia-glass-filter);
+  box-shadow: var(--ardia-glass-edge), var(--ardia-glass-lift);
+}
+
+html[data-ardia-glass] .bg-message {
+  background: var(--ardia-glass);
+  box-shadow: var(--ardia-glass-edge);
+}
+
+html[data-ardia-glass]
+  :is(.dropdown-glass, .dialog-glass, [data-slot="toast-popup"], [data-slot="voice-input-pill"]) {
+  background: var(--ardia-glass-panel);
+  border-color: transparent;
+  -webkit-backdrop-filter: var(--ardia-glass-filter);
+  backdrop-filter: var(--ardia-glass-filter);
+  box-shadow: var(--ardia-glass-edge), var(--ardia-glass-lift);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-ardia-glass] {
+    --ardia-glass: linear-gradient(var(--surface-raised), var(--surface-raised));
+    --ardia-glass-panel: var(--popover);
+    --ardia-glass-filter: none;
+  }
 }

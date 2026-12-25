@@ -1,0 +1,8 @@
+html[data-ardia] {
+  --radius: 0.625rem;
+  overscroll-behavior: none;
+}
+
+html[data-ardia] [data-slot="empty-header"] > div:has(> button + button) {
+  flex-wrap: wrap;
+}
